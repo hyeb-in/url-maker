@@ -1,0 +1,8 @@
+services:
+  url-maker:
+    build: .
+    ports:
+      - "${PORT:-7474}:${PORT:-7474}"
+    env_file:
+      - .env
+    restart: unless-stopped

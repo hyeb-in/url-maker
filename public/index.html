@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Maker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>URL Maker</h1>
+      <p class="subtitle">Cafe24 파일명 → 인코딩 URL 생성기</p>
+    </header>
+
+    <!-- 경로 설정 -->
+    <section class="card">
+      <h2>경로 설정</h2>
+      <p class="hint">URL에 포함될 폴더 경로를 순서대로 입력하세요.</p>
+      <div id="folderList" class="folder-list"></div>
+      <button id="addFolderBtn" class="secondary">+ 폴더 추가</button>
+      <div class="path-preview">
+        <span class="path-label">미리보기</span>
+        <span id="pathPreview" class="path-value"></span>
+      </div>
+    </section>
+
+    <!-- 단일 URL 생성 -->
+    <section class="card">
+      <h2>단일 URL 생성</h2>
+      <div class="input-row">
+        <input
+          type="text"
+          id="filenameInput"
+          placeholder="파일명을 입력하세요 (예: 삼성 냉장고 2026.jpg)"
+          autocomplete="off"
+        />
+        <button id="generateBtn">생성</button>
+      </div>
+      <div id="urlResult" class="result hidden">
+        <label>생성된 URL</label>
+        <div class="url-box">
+          <span id="urlText"></span>
+          <button class="copy-btn" id="copyBtn" title="복사">복사</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 엑셀 일괄 처리 -->
+    <section class="card">
+      <h2>엑셀 일괄 처리</h2>
+      <p class="hint">
+        <code>파일명</code> 열이 있는 <code>.xlsx</code> 파일을 업로드하면<br />
+        URL 및 링크 열이 추가된 파일을 다운로드합니다.
+      </p>
+      <div class="upload-area" id="dropZone">
+        <input type="file" id="fileInput" accept=".xlsx" hidden />
+        <span id="dropLabel">파일을 드래그하거나 <strong>클릭</strong>하여 선택</span>
+      </div>
+      <div id="fileInfo" class="file-info hidden">
+        <span id="fileName"></span>
+        <button class="remove-btn" id="removeFileBtn">✕</button>
+      </div>
+      <button id="processBtn" class="primary" disabled>처리 후 다운로드</button>
+      <div id="excelError" class="error hidden"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
